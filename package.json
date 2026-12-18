@@ -1,0 +1,16 @@
+{
+  "name": "serenova-spa-turnos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de gestion de turnos y modulo de historia clinica para SERENOVA SPA",
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "db:check": "node backend/scripts/check-db.js",
+    "db:seed:info": "node -e \"console.log('Ejecuta psql \\\"%DATABASE_URL%\\\" -f db/seed.sql en Windows o PGPASSWORD=... psql \\\"$DATABASE_URL\\\" -f db/seed.sql en Unix')\"",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  }
+}

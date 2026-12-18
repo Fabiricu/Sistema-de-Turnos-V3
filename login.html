@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SERENOVA SPA — Acceso</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <style>
+        /* ─── VARIABLES ─── */
+        :root {
+          --cream:        #f7f3ee;
+          --cream-dark:   #ede6db;
+          --cream-mid:    #f0e9de;
+          --sage:         #7a9e87;
+          --sage-dark:    #5e826d;
+          --sage-light:   #e8f0eb;
+          --gold:         #c9a96e;
+          --gold-dark:    #a8864e;
+          --gold-light:   #f5ead6;
+          --rose:         #d4a5a0;
+          --rose-light:   #f7ebe9;
+          --charcoal:     #2c2c2c;
+          --slate:        #4a5568;
+          --muted:        #8a9099;
+          --white:        #ffffff;
+          --danger:       #c0392b;
+
+          --font-display: 'Cormorant Garamond', Georgia, serif;
+          --font-body:    'Jost', sans-serif;
+          --radius:       12px;
+          --radius-sm:    8px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+
+        body {
+          font-family: var(--font-body);
+          background: var(--cream);
+          color: var(--charcoal);
+          min-height: 100vh;
+          display: flex;
+          overflow: hidden;
+        }
+
+        /* ══════════════════════════════
+           PANEL IZQUIERDO — Branding
+        ══════════════════════════════ */
+        .left-panel {
+          width: 52%;
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          overflow: hidden;
+          flex-shrink: 0;
+        }
+
+        /* Fondo con capas de texturas y gradientes */
+        .left-panel::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse at 20% 80%, rgba(201,169,110,0.18) 0%, transparent 60%),
+            radial-gradient(ellipse at 80% 20%, rgba(122,158,135,0.22) 0%, transparent 55%),
+            radial-gradient(ellipse at 60% 60%, rgba(212,165,160,0.12) 0%, transparent 50%),
+            linear-gradient(160deg, #2c2c2c 0%, #3d3530 40%, #2a3028 100%);
+        }
+
+        /* Textura de puntos decorativa */
+        .left-panel::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-image: radial-gradient(circle, rgba(201,169,110,0.12) 1px, transparent 1px);
+          background-size: 32px 32px;
+          pointer-events: none;
+        }
+
+        /* Círculos decorativos flotantes */
+        .deco-circle {
+          position: absolute;
+          border-radius: 50%;
+          pointer-events: none;
+        }
+
+        .deco-c1 {
+          width: 480px; height: 480px;
+          top: -140px; right: -120px;
+          border: 1px solid rgba(201,169,110,0.15);
+        }
+
+        .deco-c2 {
+          width: 320px; height: 320px;
+          top: -60px; right: -60px;
+          border: 1px solid rgba(201,169,110,0.1);
+        }
+
+        .deco-c3 {
+          width: 200px; height: 200px;
+          bottom: 80px; left: -60px;
+          border: 1px solid rgba(122,158,135,0.2);
+          background: rgba(122,158,135,0.04);
+        }
+
+        .deco-c4 {
+          width: 100px; height: 100px;
+          bottom: 200px; left: 40px;
+          border: 1px solid rgba(201,169,110,0.2);
+        }
+
+        /* Líneas decorativas */
+        .deco-line {
+          position: absolute;
+          pointer-events: none;
+        }
+
+        .deco-line-h {
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
+          left: 0; right: 0;
+        }
+
+        .deco-line-v {
+          width: 1px;
+          background: linear-gradient(180deg, transparent, rgba(122,158,135,0.3), transparent);
+          top: 0; bottom: 0;
+        }
+
+        .deco-line-h.top    { top: 30%; }
+        .deco-line-h.bottom { bottom: 25%; }
+        .deco-line-v.left   { left: 15%; }
+        .deco-line-v.right  { right: 20%; }
+
+        /* Contenido del panel izquierdo */
+        .left-content {
+          position: relative;
+          z-index: 10;
+          padding: 64px 56px;
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          justify-content: space-between;
+        }
+
+        .left-brand {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .left-brand-icon {
+          width: 52px; height: 52px;
+          border-radius: 50%;
+          border: 1px solid rgba(201,169,110,0.4);
+          background: rgba(201,169,110,0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 22px;
+          color: var(--gold);
+        }
+
+        .left-brand-text .name {
+          font-family: var(--font-display);
+          font-size: 26px;
+          font-weight: 600;
+          letter-spacing: 4px;
+          color: var(--white);
+          line-height: 1;
+        }
+
+        .left-brand-text .tagline {
+          font-size: 9px;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+          color: var(--gold);
+          margin-top: 3px;
+        }
+
+        /* Headline central */
+        .left-headline {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 48px 0 32px;
+        }
+
+        .left-eyebrow {
+          font-size: 10px;
+          letter-spacing: 4px;
+          text-transform: uppercase;
+          color: var(--gold);
+          margin-bottom: 20px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .left-eyebrow::before {
+          content: '';
+          width: 40px; height: 1px;
+          background: var(--gold);
+          opacity: 0.5;
+        }
+
+        .left-title {
+          font-family: var(--font-display);
+          font-size: clamp(44px, 4.5vw, 68px);
+          font-weight: 300;
+          color: var(--white);
+          line-height: 1;
+          letter-spacing: -0.5px;
+        }
+
+        .left-title em {
+          font-style: italic;
+          color: var(--gold);
+          display: block;
+        }
+
+        .left-desc {
+          font-size: 14px;
+          color: rgba(255,255,255,0.45);
+          line-height: 1.7;
+          margin-top: 24px;
+          max-width: 340px;
+          font-weight: 300;
+        }
+
+        /* Estadísticas decorativas */
+        .left-stats {
+          display: flex;
+          gap: 40px;
+          padding-top: 40px;
+          border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .left-stat-val {
+          font-family: var(--font-display);
+          font-size: 32px;
+          font-weight: 600;
+          color: var(--gold);
+          line-height: 1;
+        }
+
+        .left-stat-lbl {
+          font-size: 10px;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          color: rgba(255,255,255,0.35);
+          margin-top: 4px;
+        }
+
+        /* Ornamento floral SVG */
+        .floral-ornament {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          opacity: 0.04;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        /* ══════════════════════════════
+           PANEL DERECHO — Formulario
+        ══════════════════════════════ */
+        .right-panel {
+          flex: 1;
+          background: var(--cream);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 40px 48px;
+          position: relative;
+          overflow-y: auto;
+        }
+
+        /* Patrón de fondo sutil */
+        .right-panel::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+          background-size: 48px 48px;
+          pointer-events: none;
+        }
+
+        .form-container {
+          width: 100%;
+          max-width: 420px;
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Header del formulario */
+        .form-header {
+          text-align: center;
+          margin-bottom: 40px;
+        }
+
+        .form-ornament {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          margin-bottom: 24px;
+        }
+
+        .ornament-line {
+          flex: 1;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, var(--cream-dark));
+        }
+
+        .ornament-icon {
+          width: 44px; height: 44px;
+          border-radius: 50%;
+          background: var(--white);
+          border: 1px solid var(--cream-dark);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+          color: var(--sage);
+          box-shadow: 0 2px 12px rgba(122,158,135,0.12);
+        }
+
+        .form-title {
+          font-family: var(--font-display);
+          font-size: 38px;
+          font-weight: 300;
+          color: var(--charcoal);
+          line-height: 1;
+          margin-bottom: 8px;
+        }
+
+        .form-title em {
+          font-style: italic;
+          color: var(--sage);
+        }
+
+        .form-subtitle {
+          font-size: 13px;
+          color: var(--muted);
+          font-weight: 300;
+        }
+
+        /* Selector de rol */
+        .role-selector {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 32px;
+          background: var(--cream-dark);
+          border-radius: var(--radius);
+          padding: 4px;
+        }
+
+        .role-btn {
+          flex: 1;
+          padding: 10px 12px;
+          border: none;
+          border-radius: var(--radius-sm);
+          background: transparent;
+          font-family: var(--font-body);
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: 0.5px;
+          color: var(--muted);
+          cursor: pointer;
+          transition: all 0.25s;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+        }
+
+        .role-btn.active {
+          background: var(--white);
+          color: var(--charcoal);
+          box-shadow: 0 2px 8px rgba(44,44,44,0.08);
+        }
+
+        .role-btn.active i { color: var(--sage); }
+
+        /* Labels de formulario */
+        .field-group { margin-bottom: 20px; }
+
+        .field-label {
+          display: block;
+          font-size: 10.5px;
+          font-weight: 600;
+          letter-spacing: 1.2px;
+          text-transform: uppercase;
+          color: var(--slate);
+          margin-bottom: 8px;
+        }
+
+        /* Input wrapper con ícono */
+        .input-wrap {
+          position: relative;
+        }
+
+        .input-icon {
+          position: absolute;
+          left: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          font-size: 16px;
+          color: var(--muted);
+          pointer-events: none;
+          transition: color 0.2s;
+        }
+
+        .field-input {
+          width: 100%;
+          padding: 13px 44px 13px 44px;
+          background: var(--white);
+          border: 1.5px solid var(--cream-dark);
+          border-radius: var(--radius-sm);
+          font-family: var(--font-body);
+          font-size: 14px;
+          color: var(--charcoal);
+          outline: none;
+          transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field-input:focus {
+          border-color: var(--sage);
+          box-shadow: 0 0 0 3px rgba(122,158,135,0.12);
+        }
+
+        .field-input:focus + .input-icon,
+        .input-wrap:focus-within .input-icon {
+          color: var(--sage);
+        }
+
+        .field-input::placeholder { color: #c5cad2; }
+
+        /* Toggle mostrar contraseña */
+        .toggle-pass {
+          position: absolute;
+          right: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          font-size: 16px;
+          color: var(--muted);
+          cursor: pointer;
+          padding: 2px 4px;
+          transition: color 0.2s;
+        }
+        .toggle-pass:hover { color: var(--sage); }
+
+        /* Error message */
+        .field-error {
+          font-size: 12px;
+          color: var(--danger);
+          margin-top: 6px;
+          display: none;
+          align-items: center;
+          gap: 5px;
+        }
+        .field-error.show { display: flex; }
+
+        /* Recordarme + Olvidé contraseña */
+        .form-extras {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 28px;
+        }
+
+        .check-label {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          cursor: pointer;
+          font-size: 13px;
+          color: var(--slate);
+        }
+
+        .check-label input { display: none; }
+
+        .check-box {
+          width: 18px; height: 18px;
+          border: 1.5px solid var(--cream-dark);
+          border-radius: 4px;
+          background: var(--white);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s;
+          flex-shrink: 0;
+        }
+
+        .check-label input:checked + .check-box {
+          background: var(--sage);
+          border-color: var(--sage);
+        }
+
+        .check-label input:checked + .check-box::after {
+          content: '✓';
+          font-size: 11px;
+          color: white;
+          font-weight: 700;
+        }
+
+        .forgot-link {
+          font-size: 12px;
+          color: var(--sage);
+          text-decoration: none;
+          letter-spacing: 0.3px;
+        }
+        .forgot-link:hover { color: var(--sage-dark); text-decoration: underline; }
+
+        /* Botón de acceso */
+        .btn-login {
+          width: 100%;
+          padding: 15px 24px;
+          background: linear-gradient(135deg, var(--charcoal), #3a3530);
+          color: var(--white);
+          border: none;
+          border-radius: var(--radius-sm);
+          font-family: var(--font-body);
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: all 0.3s;
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+
+        .btn-login::before {
+          content: '';
+          position: absolute;
+          top: 0; left: -100%;
+          width: 100%; height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(201,169,110,0.15), transparent);
+          transition: left 0.5s;
+        }
+
+        .btn-login:hover::before { left: 100%; }
+
+        .btn-login:hover {
+          background: linear-gradient(135deg, #3a3530, var(--charcoal));
+          transform: translateY(-1px);
+          box-shadow: 0 8px 24px rgba(44,44,44,0.25);
+        }
+
+        .btn-login:active { transform: translateY(0); }
+
+        .btn-login .btn-icon {
+          width: 28px; height: 28px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.1);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          transition: transform 0.3s;
+        }
+
+        .btn-login:hover .btn-icon { transform: translateX(4px); }
+
+        /* Loading spinner en botón */
+        .btn-spinner {
+          display: none;
+          width: 18px; height: 18px;
+          border: 2px solid rgba(255,255,255,0.3);
+          border-top-color: white;
+          border-radius: 50%;
+          animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Alerta de error general */
+        .alert-login {
+          background: #fdecea;
+          border: 1px solid #f5c6c2;
+          border-left: 3px solid var(--danger);
+          border-radius: var(--radius-sm);
+          padding: 12px 16px;
+          font-size: 13px;
+          color: var(--danger);
+          margin-bottom: 20px;
+          display: none;
+          align-items: center;
+          gap: 10px;
+          animation: shakeX 0.4s ease;
+        }
+
+        .alert-login.show { display: flex; }
+
+        @keyframes shakeX {
+          0%, 100% { transform: translateX(0); }
+          20%       { transform: translateX(-6px); }
+          40%       { transform: translateX(6px); }
+          60%       { transform: translateX(-4px); }
+          80%       { transform: translateX(4px); }
+        }
+
+        /* Credenciales demo */
+        .demo-creds {
+          margin-top: 28px;
+          background: var(--gold-light);
+          border: 1px solid rgba(201,169,110,0.3);
+          border-radius: var(--radius);
+          padding: 16px 20px;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .demo-creds::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 2px;
+          background: linear-gradient(90deg, var(--gold), var(--sage));
+        }
+
+        .demo-title {
+          font-size: 10px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: var(--gold-dark);
+          font-weight: 600;
+          margin-bottom: 12px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .demo-title i { font-size: 12px; }
+
+        .demo-users {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .demo-user {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 8px 12px;
+          background: rgba(255,255,255,0.6);
+          border-radius: var(--radius-sm);
+          cursor: pointer;
+          transition: all 0.2s;
+          border: 1px solid transparent;
+        }
+
+        .demo-user:hover {
+          background: var(--white);
+          border-color: rgba(201,169,110,0.3);
+          transform: translateX(3px);
+        }
+
+        .demo-user-av {
+          width: 30px; height: 30px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--white);
+          flex-shrink: 0;
+        }
+
+        .demo-user-info { flex: 1; }
+        .demo-user-name  { font-size: 12.5px; font-weight: 600; color: var(--charcoal); }
+        .demo-user-creds { font-size: 11px; color: var(--muted); font-family: monospace; }
+
+        .demo-user-role {
+          font-size: 9.5px;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          padding: 2px 8px;
+          border-radius: 99px;
+          font-weight: 600;
+        }
+
+        .role-admin { background: rgba(122,158,135,0.15); color: var(--sage-dark); }
+        .role-recep { background: rgba(201,169,110,0.15); color: var(--gold-dark); }
+        .role-vista { background: rgba(212,165,160,0.2); color: #a06058; }
+
+        /* Divider */
+        .form-divider {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin: 24px 0;
+          color: var(--muted);
+          font-size: 11px;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+        }
+
+        .form-divider::before, .form-divider::after {
+          content: '';
+          flex: 1;
+          height: 1px;
+          background: var(--cream-dark);
+        }
+
+        /* Footer del formulario */
+        .form-footer {
+          text-align: center;
+          margin-top: 24px;
+          font-size: 11.5px;
+          color: var(--muted);
+        }
+
+        .form-footer a { color: var(--sage); text-decoration: none; }
+        .form-footer a:hover { text-decoration: underline; }
+
+        /* ══════════════════
+           ANIMACIONES
+        ══════════════════ */
+        .fade-up {
+          opacity: 0;
+          transform: translateY(20px);
+          animation: fadeUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-up:nth-child(1) { animation-delay: 0.05s; }
+        .fade-up:nth-child(2) { animation-delay: 0.12s; }
+        .fade-up:nth-child(3) { animation-delay: 0.19s; }
+        .fade-up:nth-child(4) { animation-delay: 0.26s; }
+        .fade-up:nth-child(5) { animation-delay: 0.33s; }
+        .fade-up:nth-child(6) { animation-delay: 0.40s; }
+        .fade-up:nth-child(7) { animation-delay: 0.47s; }
+
+        /* Animación del panel izquierdo */
+        .left-content > * {
+          opacity: 0;
+          transform: translateX(-20px);
+          animation: slideRight 0.7s ease forwards;
+        }
+
+        @keyframes slideRight {
+          to { opacity: 1; transform: translateX(0); }
+        }
+
+        .left-content > *:nth-child(1) { animation-delay: 0.1s; }
+        .left-content > *:nth-child(2) { animation-delay: 0.25s; }
+        .left-content > *:nth-child(3) { animation-delay: 0.4s; }
+
+        /* ══════════════════
+           RESPONSIVE
+        ══════════════════ */
+        @media (max-width: 900px) {
+          .left-panel { display: none; }
+          .right-panel { padding: 32px 24px; }
+        }
+
+        @media (max-width: 480px) {
+          .right-panel { padding: 24px 16px; }
+          .form-title { font-size: 30px; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 99px; }
+    </style>
+</head>
+<body>
+
+<!-- ░░░ PANEL IZQUIERDO ░░░ -->
+<div class="left-panel">
+
+    <!-- Decoraciones geométricas -->
+    <div class="deco-circle deco-c1"></div>
+    <div class="deco-circle deco-c2"></div>
+    <div class="deco-circle deco-c3"></div>
+    <div class="deco-circle deco-c4"></div>
+    <div class="deco-line deco-line-h top"></div>
+    <div class="deco-line deco-line-h bottom"></div>
+    <div class="deco-line deco-line-v left"></div>
+    <div class="deco-line deco-line-v right"></div>
+
+    <!-- SVG ornamento floral central -->
+    <svg class="floral-ornament" width="520" height="520" viewBox="0 0 520 520" fill="none">
+        <circle cx="260" cy="260" r="200" stroke="white" stroke-width="1"/>
+        <circle cx="260" cy="260" r="160" stroke="white" stroke-width="0.5"/>
+        <circle cx="260" cy="260" r="120" stroke="white" stroke-width="1"/>
+        <path d="M260 60 Q300 160 260 260 Q220 160 260 60Z" fill="white" opacity="0.5"/>
+        <path d="M260 460 Q300 360 260 260 Q220 360 260 460Z" fill="white" opacity="0.5"/>
+        <path d="M60 260 Q160 300 260 260 Q160 220 60 260Z" fill="white" opacity="0.5"/>
+        <path d="M460 260 Q360 300 260 260 Q360 220 460 260Z" fill="white" opacity="0.5"/>
+        <path d="M118 118 Q188 188 260 260 Q188 260 118 188Z" fill="white" opacity="0.3"/>
+        <path d="M402 118 Q332 188 260 260 Q332 260 402 188Z" fill="white" opacity="0.3"/>
+        <path d="M118 402 Q188 332 260 260 Q188 260 118 332Z" fill="white" opacity="0.3"/>
+        <path d="M402 402 Q332 332 260 260 Q332 260 402 332Z" fill="white" opacity="0.3"/>
+        <circle cx="260" cy="260" r="12" fill="white" opacity="0.6"/>
+        <circle cx="260" cy="60"  r="5"  fill="white" opacity="0.4"/>
+        <circle cx="260" cy="460" r="5"  fill="white" opacity="0.4"/>
+        <circle cx="60"  cy="260" r="5"  fill="white" opacity="0.4"/>
+        <circle cx="460" cy="260" r="5"  fill="white" opacity="0.4"/>
+    </svg>
+
+    <!-- Contenido -->
+    <div class="left-content">
+
+        <!-- Brand -->
+        <div class="left-brand">
+            <div class="left-brand-icon">✦</div>
+            <div class="left-brand-text">
+                <div class="name">SERENOVA</div>
+                <div class="tagline">Spa & Wellness · Sistema de Gestión</div>
+            </div>
+        </div>
+
+        <!-- Headline -->
+        <div class="left-headline">
+            <div class="left-eyebrow">Bienvenida al sistema</div>
+            <div class="left-title">
+                Gestión<br>
+                <em>integral</em>
+                del Spa
+            </div>
+            <p class="left-desc">
+                Administrá turnos, clientes y servicios desde un
+                panel intuitivo y elegante. Diseñado para equipos
+                de bienestar que buscan la excelencia.
+            </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="left-stats">
+            <div>
+                <div class="left-stat-val">6+</div>
+                <div class="left-stat-lbl">Servicios activos</div>
+            </div>
+            <div>
+                <div class="left-stat-val">360°</div>
+                <div class="left-stat-lbl">Gestión completa</div>
+            </div>
+            <div>
+                <div class="left-stat-val">3</div>
+                <div class="left-stat-lbl">Roles de acceso</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ░░░ PANEL DERECHO — FORMULARIO ░░░ -->
+<div class="right-panel">
+    <div class="form-container">
+
+        <!-- Header -->
+        <div class="form-header fade-up">
+            <div class="form-ornament">
+                <div class="ornament-line"></div>
+                <div class="ornament-icon"><i class="bi bi-flower1"></i></div>
+                <div class="ornament-line"></div>
+            </div>
+            <h1 class="form-title">Iniciar <em>sesión</em></h1>
+            <p class="form-subtitle">Ingresá tus credenciales para continuar</p>
+        </div>
+
+        <!-- Selector de rol -->
+        <div class="role-selector fade-up" id="roleSelector">
+            <button class="role-btn active" data-role="admin" onclick="selectRole('admin', this)">
+                <i class="bi bi-shield-check"></i>Admin
+            </button>
+            <button class="role-btn" data-role="recepcionista" onclick="selectRole('recepcionista', this)">
+                <i class="bi bi-person-workspace"></i>Recepción
+            </button>
+            <button class="role-btn" data-role="vista" onclick="selectRole('vista', this)">
+                <i class="bi bi-eye"></i>Solo lectura
+            </button>
+        </div>
+
+        <!-- Alerta de error -->
+        <div class="alert-login" id="alertLogin">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <span id="alertMsg">Usuario o contraseña incorrectos.</span>
+        </div>
+
+        <!-- Formulario -->
+        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+
+            <!-- Usuario -->
+            <div class="field-group fade-up">
+                <label class="field-label" for="inputUser">Usuario</label>
+                <div class="input-wrap">
+                    <input
+                            type="text"
+                            class="field-input"
+                            id="inputUser"
+                            placeholder="Ingresá tu usuario"
+                            autocomplete="username"
+                    />
+                    <i class="bi bi-person input-icon"></i>
+                </div>
+                <div class="field-error" id="errorUser">
+                    <i class="bi bi-exclamation-circle"></i>El usuario es requerido.
+                </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="field-group fade-up">
+                <label class="field-label" for="inputPass">Contraseña</label>
+                <div class="input-wrap">
+                    <input
+                            type="password"
+                            class="field-input"
+                            id="inputPass"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                    />
+                    <i class="bi bi-lock input-icon"></i>
+                    <button type="button" class="toggle-pass" id="togglePass" onclick="togglePassword()">
+                        <i class="bi bi-eye-slash" id="eyeIcon"></i>
+                    </button>
+                </div>
+                <div class="field-error" id="errorPass">
+                    <i class="bi bi-exclamation-circle"></i>La contraseña es requerida.
+                </div>
+            </div>
+
+            <!-- Extras -->
+            <div class="form-extras fade-up">
+                <label class="check-label">
+                    <input type="checkbox" id="rememberMe" />
+                    <div class="check-box"></div>
+                    Recordarme
+                </label>
+                <a href="#" class="forgot-link" onclick="showForgot(event)">¿Olvidaste la contraseña?</a>
+            </div>
+
+            <!-- Botón -->
+            <button type="submit" class="btn-login fade-up" id="btnLogin">
+                <div class="btn-spinner" id="btnSpinner"></div>
+                <span id="btnText">Ingresar al sistema</span>
+                <div class="btn-icon" id="btnIcon">
+                    <i class="bi bi-arrow-right"></i>
+                </div>
+            </button>
+
+        </form>
+
+        <!-- Divider -->
+        <div class="form-divider fade-up">Credenciales de prueba</div>
+
+        <!-- Demo credentials -->
+        <div class="demo-creds fade-up">
+            <div class="demo-title">
+                <i class="bi bi-info-circle"></i>Hacé clic para autocompletar
+            </div>
+            <div class="demo-users">
+
+                <div class="demo-user" onclick="fillCreds('admin','admin123')">
+                    <div class="demo-user-av" style="background:linear-gradient(135deg,#5e826d,#7a9e87)">A</div>
+                    <div class="demo-user-info">
+                        <div class="demo-user-name">Administrador</div>
+                        <div class="demo-user-creds">admin / admin123</div>
+                    </div>
+                    <span class="demo-user-role role-admin">Admin</span>
+                </div>
+
+                <div class="demo-user" onclick="fillCreds('recepcion','recep456')">
+                    <div class="demo-user-av" style="background:linear-gradient(135deg,#a8864e,#c9a96e)">R</div>
+                    <div class="demo-user-info">
+                        <div class="demo-user-name">Recepcionista</div>
+                        <div class="demo-user-creds">recepcion / recep456</div>
+                    </div>
+                    <span class="demo-user-role role-recep">Recepción</span>
+                </div>
+
+                <div class="demo-user" onclick="fillCreds('vista','vista789')">
+                    <div class="demo-user-av" style="background:linear-gradient(135deg,#c47e79,#d4a5a0)">V</div>
+                    <div class="demo-user-info">
+                        <div class="demo-user-name">Solo lectura</div>
+                        <div class="demo-user-creds">vista / vista789</div>
+                    </div>
+                    <span class="demo-user-role role-vista">Lectura</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="form-footer fade-up">
+            © 2025 SERENOVA SPA · <a href="#">Política de privacidad</a> · <a href="#">Soporte</a>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+    /* ─── USUARIOS DEMO ─── */
+    const USERS = [
+      { user: 'admin',     pass: 'admin123',  rol: 'admin',          nombre: 'Administrador',   avatar: 'A', color: 'linear-gradient(135deg,#5e826d,#7a9e87)' },
+      { user: 'recepcion', pass: 'recep456',  rol: 'recepcionista',  nombre: 'Recepcionista',   avatar: 'R', color: 'linear-gradient(135deg,#a8864e,#c9a96e)' },
+      { user: 'vista',     pass: 'vista789',  rol: 'vista',          nombre: 'Solo Lectura',    avatar: 'V', color: 'linear-gradient(135deg,#c47e79,#d4a5a0)' },
+    ];
+
+    let selectedRole = 'admin';
+    const API_BASE_URL = `${window.location.protocol === 'file:' ? 'http://localhost:3000' : window.location.origin}/api`;
+
+    /* ─── SELECCIONAR ROL ─── */
+    function selectRole(rol, btn) {
+      selectedRole = rol;
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Prerellenar usuario sugerido
+      const map = { admin: 'admin', recepcionista: 'recepcion', vista: 'vista' };
+      document.getElementById('inputUser').value = map[rol] || '';
+      document.getElementById('inputPass').value = '';
+      clearErrors();
+    }
+
+    /* ─── AUTOCOMPLETE DEMO ─── */
+    function fillCreds(user, pass) {
+      document.getElementById('inputUser').value = user;
+      document.getElementById('inputPass').value = pass;
+
+      // Activar el tab correspondiente
+      const u = USERS.find(u => u.user === user);
+      if (u) {
+        const btn = document.querySelector(`[data-role="${u.rol}"]`);
+        if (btn) selectRole(u.rol, btn);
+        document.getElementById('inputUser').value = user;
+        document.getElementById('inputPass').value = pass;
+      }
+
+      clearErrors();
+
+      // Pequeña animación de feedback
+      const inputs = document.querySelectorAll('.field-input');
+      inputs.forEach(inp => {
+        inp.style.borderColor = 'var(--sage)';
+        setTimeout(() => inp.style.borderColor = '', 1000);
+      });
+    }
+
+    /* ─── TOGGLE PASSWORD ─── */
+    function togglePassword() {
+      const inp  = document.getElementById('inputPass');
+      const icon = document.getElementById('eyeIcon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.className = 'bi bi-eye';
+      } else {
+        inp.type = 'password';
+        icon.className = 'bi bi-eye-slash';
+      }
+    }
+
+    /* ─── VALIDACIÓN ─── */
+    function clearErrors() {
+      document.getElementById('errorUser').classList.remove('show');
+      document.getElementById('errorPass').classList.remove('show');
+      document.getElementById('alertLogin').classList.remove('show');
+    }
+
+    function validateForm(user, pass) {
+      let valid = true;
+      clearErrors();
+
+      if (!user.trim()) {
+        document.getElementById('errorUser').classList.add('show');
+        document.getElementById('inputUser').style.borderColor = 'var(--danger)';
+        valid = false;
+      }
+
+      if (!pass.trim()) {
+        document.getElementById('errorPass').classList.add('show');
+        document.getElementById('inputPass').style.borderColor = 'var(--danger)';
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    /* ─── HANDLE LOGIN ─── */
+    async function handleLogin(e) {
+      e.preventDefault();
+
+      const user = document.getElementById('inputUser').value.trim();
+      const pass = document.getElementById('inputPass').value;
+
+      if (!validateForm(user, pass)) return;
+
+      // Mostrar loading
+      setLoading(true);
+
+      try {
+        const remember = document.getElementById('rememberMe').checked;
+        const session = await loginAgainstBackend(user, pass, remember)
+          || loginAgainstFallback(user, pass, remember);
+
+        if (!session) {
+          throw new Error(user ? 'Contraseña incorrecta. Verificá tus datos.' : 'Usuario no encontrado.');
+        }
+
+        sessionStorage.setItem('serenova_session', JSON.stringify(session));
+        if (session.remember) {
+          localStorage.setItem('serenova_session', JSON.stringify(session));
+        }
+
+        const btn = document.getElementById('btnLogin');
+        btn.style.background = 'linear-gradient(135deg, var(--sage), var(--sage-dark))';
+        document.getElementById('btnText').textContent = '¡Bienvenida!';
+        document.getElementById('btnIcon').innerHTML = '<i class="bi bi-check2"></i>';
+        document.getElementById('btnSpinner').style.display = 'none';
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 900);
+      } catch (error) {
+        setLoading(false);
+        document.getElementById('alertLogin').classList.add('show');
+        document.getElementById('alertMsg').textContent = error.message || 'No se pudo iniciar sesión.';
+
+        [document.getElementById('inputUser'), document.getElementById('inputPass')].forEach(inp => {
+          inp.style.borderColor = 'var(--danger)';
+          inp.style.animation = 'shakeX 0.4s ease';
+          setTimeout(() => { inp.style.animation = ''; inp.style.borderColor = ''; }, 500);
+        });
+      }
+    }
+
+    async function loginAgainstBackend(user, pass, remember) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: user, password: pass }),
+        });
+
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || 'Credenciales inválidas.');
+        }
+
+        return {
+          ...payload,
+          remember,
+          avatarColor: roleColor(payload.rol),
+        };
+      } catch (error) {
+        if (window.location.protocol !== 'file:' && error.message && error.message !== 'Failed to fetch') {
+          throw error;
+        }
+        return null;
+      }
+    }
+
+    function loginAgainstFallback(user, pass, remember) {
+      const found = USERS.find(u => u.user === user && u.pass === pass);
+      if (!found) {
+        return null;
+      }
+
+      return {
+        user: found.user,
+        nombre: found.nombre,
+        rol: found.rol,
+        avatar: found.avatar,
+        avatarColor: found.color,
+        loginAt: new Date().toISOString(),
+        remember,
+      };
+    }
+
+    function roleColor(rol) {
+      const map = {
+        admin: 'linear-gradient(135deg,#5e826d,#7a9e87)',
+        recepcionista: 'linear-gradient(135deg,#a8864e,#c9a96e)',
+        vista: 'linear-gradient(135deg,#c47e79,#d4a5a0)',
+      };
+      return map[rol] || map.admin;
+    }
+
+    function setLoading(on) {
+      const btn = document.getElementById('btnLogin');
+      const spinner = document.getElementById('btnSpinner');
+      const text    = document.getElementById('btnText');
+      const icon    = document.getElementById('btnIcon');
+
+      if (on) {
+        spinner.style.display = 'block';
+        text.textContent = 'Verificando…';
+        icon.style.display = 'none';
+        btn.disabled = true;
+        btn.style.opacity = '0.85';
+      } else {
+        spinner.style.display = 'none';
+        text.textContent = 'Ingresar al sistema';
+        icon.style.display = 'flex';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+    }
+
+    /* ─── FORGOT PASSWORD ─── */
+    function showForgot(e) {
+      e.preventDefault();
+      const alert = document.getElementById('alertLogin');
+      alert.style.background = '#e8f0eb';
+      alert.style.borderColor = 'var(--sage)';
+      alert.style.borderLeftColor = 'var(--sage)';
+      alert.style.color = 'var(--sage-dark)';
+      document.getElementById('alertMsg').textContent =
+        'Contactá al administrador del sistema para restablecer tu contraseña.';
+      alert.querySelector('i').className = 'bi bi-envelope-check-fill';
+      alert.classList.add('show');
+    }
+
+    /* ─── CHECK SESIÓN EXISTENTE ─── */
+    window.addEventListener('DOMContentLoaded', () => {
+      const stored = sessionStorage.getItem('serenova_session')
+                  || localStorage.getItem('serenova_session');
+      if (stored) {
+        try {
+          const s = JSON.parse(stored);
+          if (s && s.user) {
+            window.location.href = 'index.html';
+          }
+        } catch(e) {}
+      }
+
+      // Limpiar estilos de input al escribir
+      ['inputUser','inputPass'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          document.getElementById(id).style.borderColor = '';
+          clearErrors();
+        });
+      });
+    });
+
+</script>
+</body>
+</html>
